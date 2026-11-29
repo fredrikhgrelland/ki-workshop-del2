@@ -17,7 +17,7 @@ Sporet velges med `WORKSHOP_SPOR=internt|eksternt`.
 ```bash
 npm install
 npm run check                      # typesjekk
-node scripts/roeyktest.ts internt  # kall verktøyene uten modell
+node scripts/smoketest.ts internt  # kall verktøyene uten modell
 npm run eval -- --spor internt     # evalen i begge klienter (bruker ekte modeller)
 npm run inspect                    # MCP Inspector i nettleseren
 npm run plugin                     # bygg plugin/ (server + skill)

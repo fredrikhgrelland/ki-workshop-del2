@@ -10,8 +10,8 @@ Dere velger ett av to spor, jobber i lag på 2–3 og følger metoden **Grill �
 ```bash
 git clone https://github.com/fredrikhgrelland/ki-workshop-del2.git && cd ki-workshop-del2
 npm install
-node scripts/roeyktest.ts internt     # verktøyene svarer, uten modell
-node scripts/roeyktest.ts eksternt
+node scripts/smoketest.ts internt     # verktøyene svarer, uten modell
+node scripts/smoketest.ts eksternt
 ```
 
 Krav: Node 24 eller nyere, Claude Code og Codex installert og innlogget. Sjekk med `claude -p "hei"` og `codex exec "hei"`.

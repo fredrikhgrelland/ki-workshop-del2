@@ -1,6 +1,6 @@
-// Røyktest uten modell: start serveren over stdio, list verktøy og kall hvert av dem.
-//   node scripts/roeyktest.ts internt
-//   node scripts/roeyktest.ts eksternt
+// Smoketest uten modell: start serveren over stdio, list verktøy og kall hvert av dem.
+//   node scripts/smoketest.ts internt
+//   node scripts/smoketest.ts eksternt
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { fileURLToPath } from "node:url";
@@ -9,9 +9,9 @@ const spor = process.argv[2] ?? "internt";
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [fileURLToPath(new URL("../src/transports/stdio.ts", import.meta.url))],
-  env: { ...process.env, WORKSHOP_SPOR: spor, WORKSHOP_KUNDE: "roeyktest" } as Record<string, string>,
+  env: { ...process.env, WORKSHOP_SPOR: spor, WORKSHOP_KUNDE: "smoketest" } as Record<string, string>,
 });
-const klient = new Client({ name: "roeyktest", version: "0" });
+const klient = new Client({ name: "smoketest", version: "0" });
 await klient.connect(transport);
 
 const { tools } = await klient.listTools();
