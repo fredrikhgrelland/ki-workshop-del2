@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "workshop": {
+      "command": "node",
+      "args": ["src/transports/stdio.ts"],
+      "env": { "WORKSHOP_SPOR": "internt" }
+    }
+  }
+}

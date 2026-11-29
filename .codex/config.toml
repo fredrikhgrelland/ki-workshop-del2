@@ -1,0 +1,6 @@
+# Codex leser prosjektkonfig fra .codex/config.toml når repoet er markert som klarert.
+# Alternativt: kopier blokken under til ~/.codex/config.toml og bytt til absolutt sti.
+[mcp_servers.workshop]
+command = "node"
+args = ["src/transports/stdio.ts"]
+env = { WORKSHOP_SPOR = "internt" }

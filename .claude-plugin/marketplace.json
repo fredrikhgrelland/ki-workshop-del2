@@ -1,0 +1,7 @@
+{
+  "name": "workshop-lag",
+  "owner": { "name": "Accelerate" },
+  "plugins": [
+    { "name": "workshop-mcp", "source": "./plugin", "description": "Lagets MCP-server fra KI-workshop del 2" }
+  ]
+}
