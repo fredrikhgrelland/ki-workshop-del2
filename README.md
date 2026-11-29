@@ -8,7 +8,7 @@ Dere velger ett av to spor, jobber i lag på 2–3 og følger metoden **Grill �
 ## Kom i gang (5 min)
 
 ```bash
-git clone <denne-repoen> && cd ki-workshop-del2-start
+git clone https://github.com/fredrikhgrelland/ki-workshop-del2.git && cd ki-workshop-del2
 npm install
 node scripts/roeyktest.ts internt     # verktøyene svarer, uten modell
 node scripts/roeyktest.ts eksternt
@@ -52,7 +52,7 @@ Pakk serveren når den virker:
 npm run plugin                       # bygger plugin/ (buntet server + skill)
 claude --plugin-dir plugin           # test lokalt
 ```
-En kollega installerer med `/plugin marketplace add <repo-url>` og `/plugin install workshop-mcp@workshop-lag`. Husk å bytte `author` i `plugin/.claude-plugin/plugin.json`.
+En kollega installerer med `/plugin marketplace add <lagets-repo-url>` og `/plugin install workshop-mcp@workshop-lag`. Husk å bytte `author` i `plugin/.claude-plugin/plugin.json`.
 
 ### Strekkmål: veien til produkt
 `src/transports/http.ts` kjører samme kjerne over Streamable HTTP med API-nøkkel per kunde:
