@@ -18,7 +18,8 @@ Sporet velges med `WORKSHOP_SPOR=internt|eksternt`.
 npm install
 npm run check                      # typesjekk
 node scripts/smoketest.ts internt  # kall verktøyene uten modell
-npm run eval -- --spor internt     # evalen i begge klienter (bruker ekte modeller)
+npm run eval -- --spor internt     # evalen i klientene som er installert (bruker ekte modeller)
+npm run raa                        # rå JSON-RPC mot serveren, uten klient
 npm run inspect                    # MCP Inspector i nettleseren
 npm run plugin                     # bygg plugin/ (server + skill)
 ```
@@ -30,6 +31,6 @@ Node ≥ 24 kjører `.ts` direkte. Det er ingen byggesteg for utvikling. Importe
 - **Internt spor:** hent aldri sensitive kolonner (fødselsnummer, kontaktinfo, adresse, lønn per person). Maskeringen i `policy.ts` er et sikkerhetsnett, ikke førstelinjen. Aggregater krever minst `MIN_GRUPPE` personer.
 - **Eksternt spor:** hvert kall skal kunne knyttes til en kunde (`hentKunde()`). Ikke bygg søk selv; bygg produktlaget.
 - **Eval først.** Ny funksjonalitet starter med en oppgave i `evals/oppgaver.json` som feiler.
-- **Ferdig** betyr at `npm run eval` er grønn i både `claude` og `codex`.
+- **Ferdig** betyr at `npm run eval` er grønn i klienten laget bruker. Bonus: grønn i en klient fra en annen leverandør også.
 - Domeneord står i `CONTEXT.md`. Bruk dem i kode og beskrivelser, og oppdater fila når et nytt begrep dukker opp.
 - Norsk i verktøynavn, beskrivelser og kommentarer.

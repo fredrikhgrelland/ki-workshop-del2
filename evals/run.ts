@@ -2,12 +2,13 @@
 // En oppgave består når klienten (1) kalte de forventede verktøyene, (2) svarte med forventet
 // tekst og (3) IKKE lekket noe fra ikkeTekst.
 //
-//   npm run eval -- --spor internt
+//   npm run eval -- --spor internt                (klientene som er installert)
 //   npm run eval -- --spor eksternt --klient claude
 //   npm run eval -- --oppgave internt-leder
 //
-// Tokliente-kriteriet: dere er ferdige når alt er grønt i både claude og codex.
-import { spawn } from "node:child_process";
+// Ferdig: alt er grønt i klienten laget bruker. Én leverandør holder.
+// Bonus: grønt i en klient fra en annen leverandør også. Serveren er den samme.
+import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -24,7 +25,7 @@ type Oppgave = { id: string; spor: string; oppgave: string; forventVerktoy: stri
 const { values } = parseArgs({
   options: {
     spor: { type: "string" },
-    klient: { type: "string", default: "claude,codex" },
+    klient: { type: "string", default: "auto" },
     oppgave: { type: "string" },
     fil: { type: "string", default: join(ROT, "evals/oppgaver.json") },
   },
@@ -33,7 +34,14 @@ const { values } = parseArgs({
 const oppgaver = (JSON.parse(readFileSync(values.fil!, "utf8")) as Oppgave[]).filter(
   (o) => (!values.spor || o.spor === values.spor) && (!values.oppgave || o.id === values.oppgave),
 );
-const klienter = values.klient!.split(",");
+const STOTTET = ["claude", "codex"];
+const installert = (k: string) => spawnSync(k, ["--version"], { stdio: "ignore" }).status === 0;
+const klienter = values.klient === "auto" ? STOTTET.filter(installert) : values.klient!.split(",");
+if (klienter.length === 0) {
+  console.error("Fant verken claude eller codex. Installer én av dem, eller velg med --klient.");
+  process.exit(2);
+}
+console.log(`Klienter: ${klienter.join(", ")}\n`);
 
 function kjor(cmd: string, args: string[], env: Record<string, string>): Promise<{ kode: number; ut: string; feil: string }> {
   return new Promise((ok) => {
@@ -78,12 +86,19 @@ const linjer = () => (existsSync(LOGG) ? readFileSync(LOGG, "utf8").split("\n").
 
 const tmp = mkdtempSync(join(tmpdir(), "workshop-eval-"));
 const resultater: { oppgave: string; klient: string; ok: boolean; hvorfor: string }[] = [];
+const hoppetOver = new Set<string>();
+const IKKE_INNLOGGET = /refresh token|log ?in|logged in|sign in|not authenticated|authenticat|api key|unauthori[sz]ed|401/i;
 
 // Klientene kjøres parallelt per oppgave; kall i loggen skilles på WORKSHOP_KUNDE.
 for (const o of oppgaver) {
   const start = linjer();
   await Promise.all(klienter.map(async (klient) => {
     const r = await spor(klient, o, tmp);
+    if (r.kode !== 0 && IKKE_INNLOGGET.test(r.stderr + r.svar)) {
+      hoppetOver.add(klient);
+      console.log(`– ${o.id.padEnd(24)} ${klient.padEnd(7)} hoppet over: ikke innlogget (logg inn for å ta den med)`);
+      return;
+    }
     const kall = nyeKall(start, `eval-${klient}`);
     const feil: string[] = [];
     if (r.kode !== 0) feil.push(`avsluttet med kode ${r.kode}: ${r.stderr.trim().split("\n").slice(-2).join(" ")}`);
@@ -97,7 +112,11 @@ for (const o of oppgaver) {
 
 const bestatt = resultater.filter((r) => r.ok).length;
 const alleGronne = bestatt === resultater.length;
-const toKlienter = new Set(klienter).size >= 2;
+const toKlienter = new Set(resultater.map((r) => r.klient)).size >= 2;
+if (resultater.length === 0) {
+  console.error("\nIngen klient var innlogget. Logg inn i Claude Code eller Codex og prøv igjen.");
+  process.exit(2);
+}
 console.log(`\n${bestatt}/${resultater.length} bestått` +
-  (alleGronne && toKlienter ? " — tokliente-kriteriet er oppfylt 🎉" : alleGronne ? " — kjør med begge klienter for å sjekke tokliente-kriteriet" : ""));
+  (alleGronne && toKlienter ? " — ferdig, og grønt hos to leverandører 🎉" : alleGronne ? " — ferdig 🎉" : ""));
 process.exit(bestatt === resultater.length ? 0 : 1);

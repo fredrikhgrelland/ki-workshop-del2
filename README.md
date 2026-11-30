@@ -3,7 +3,8 @@
 **Bygg en MCP-server dere faktisk kan bruke.** · Accelerate · 2. desember 2026
 
 Dere velger ett av to spor, jobber i lag på 2–3 og følger metoden **Grill → Eval → Agenter**.
-**Ferdig** betyr at evalen er grønn i to klienter fra ulike leverandører (Claude Code og Codex).
+**Ferdig** betyr at evalen er grønn i klienten dere bruker, Claude Code eller Codex. Én leverandør holder.
+*Bonus:* grønt i en klient fra en annen leverandør også. Serveren er den samme.
 
 ## Kom i gang (5 min)
 
@@ -14,7 +15,7 @@ node scripts/smoketest.ts internt     # verktøyene svarer, uten modell
 node scripts/smoketest.ts eksternt
 ```
 
-Krav: Node 24 eller nyere, Claude Code og Codex installert og innlogget. Sjekk med `claude -p "hei"` og `codex exec "hei"`.
+Krav: Node 24 eller nyere og minst én av Claude Code eller Codex, installert og innlogget. Sjekk med `claude -p "hei"` eller `codex exec "hei"`.
 
 ## De to sporene
 
@@ -30,21 +31,21 @@ Bytt spor i `.mcp.json`, `.codex/config.toml` og `plugin/.mcp.json`.
 
 ## Metoden
 
-### 1. Grill (12:45–13:30)
+### 1. Grill (11:25–12:00)
 I Claude Code eller Codex: *«Bruk grill-skillen. Vi er på internt spor og vil …»*
 Skillen stiller ett spørsmål om gangen og skriver svarene inn i `CONTEXT.md`. Dere er ferdige når verktøyflaten står i tabellen.
 
-### 2. Eval først (13:30–14:00)
-Skriv 5–10 oppgaver i `evals/oppgaver.json`. Ta med minst én som tester en grense (se `internt-policygrense`).
+### 2. Eval først (12:45–13:15)
+Skriv 3–5 oppgaver i `evals/oppgaver.json`. Ta med minst én som tester en grense (se `internt-policygrense`).
 
 ```bash
-npm run eval -- --spor internt                 # begge klienter
+npm run eval -- --spor internt                 # klientene som er installert
 npm run eval -- --spor internt --klient claude # bare én
 npm run eval -- --oppgave internt-leder        # bare én oppgave
 ```
 En oppgave består når klienten (1) kalte forventede verktøy, ifølge `logs/audit.jsonl`, (2) svarte med forventet tekst og (3) ikke lekket noe fra `ikkeTekst`. **Nye oppgaver skal feile først.**
 
-### 3. Agenter bygger (14:10–15:00)
+### 3. Agenter bygger (13:15–14:45)
 Start parallelle sesjoner (Conductor, T3 Code, Claude-appen eller flere terminaler) med hver sin oppgave, og la dem jobbe til evalen er grønn. `AGENTS.md` gjelder for alle.
 
 Pakk serveren når den virker:
@@ -69,6 +70,12 @@ src/tracks/        internt/ · eksternt/
 evals/             oppgaver.json · run.ts
 .agents/skills/    grill · bruk-workshop-server   (.claude/skills peker hit)
 plugin/            pakken dere leverer
+```
+
+## Se protokollen
+```bash
+npm run raa        # rå JSON-RPC inn og ut, uten klient
+npm run inspect    # MCP Inspector i nettleseren
 ```
 
 ## Når noe går galt

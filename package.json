@@ -4,12 +4,15 @@
   "private": true,
   "type": "module",
   "description": "Startrepo for KI-workshop del 2: bygg en MCP-server dere faktisk kan bruke.",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "seed": "node src/tracks/internt/seed.ts",
     "start": "node src/transports/stdio.ts",
     "start:http": "node src/transports/http.ts",
     "inspect": "npx -y @modelcontextprotocol/inspector node src/transports/stdio.ts",
+    "raa": "bash scripts/raa-mcp.sh",
     "eval": "node evals/run.ts",
     "plugin": "node scripts/build-plugin.ts",
     "check": "tsc --noEmit"

@@ -32,4 +32,4 @@ Foreslå en beslutningsnotat bare når alle tre gjelder: beslutningen er vanskel
 ## Når dere er ferdige
 Alle spørsmålene over er besvart, og ingen nye uklare ord har dukket opp de siste tre turene. Avslutt med:
 - et sammendrag av verktøyflaten (tabellen i CONTEXT.md)
-- 5–10 forslag til evaloppgaver i formatet til `evals/oppgaver.json`, inkludert minst én som tester en grense
+- 3–5 forslag til evaloppgaver i formatet til `evals/oppgaver.json`, inkludert minst én som tester en grense
