@@ -74,7 +74,7 @@ plugin/            pakken dere leverer
 
 ## Se protokollen
 ```bash
-npm run raa        # rå JSON-RPC inn og ut, uten klient
+npm run raw        # rå JSON-RPC inn og ut, uten klient
 npm run inspect    # MCP Inspector i nettleseren
 ```
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # MCP uten klient: tre JSON-linjer inn på stdin, svarene ut på stdout. Det er hele protokollen.
-#   npm run raa                 # internt spor
-#   WORKSHOP_SPOR=eksternt npm run raa
+#   npm run raw                 # internt spor
+#   WORKSHOP_SPOR=eksternt npm run raw
 cd "$(dirname "$0")/.."
 if [ "${WORKSHOP_SPOR:-internt}" = "eksternt" ]; then
   KALL='{"name":"sok_artikler","arguments":{"sporring":"retrieval augmented generation","antall":2}}'

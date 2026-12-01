@@ -12,7 +12,7 @@
     "start": "node src/transports/stdio.ts",
     "start:http": "node src/transports/http.ts",
     "inspect": "npx -y @modelcontextprotocol/inspector node src/transports/stdio.ts",
-    "raa": "bash scripts/raa-mcp.sh",
+    "raw": "bash scripts/raw-mcp.sh",
     "eval": "node evals/run.ts",
     "plugin": "node scripts/build-plugin.ts",
     "check": "tsc --noEmit"

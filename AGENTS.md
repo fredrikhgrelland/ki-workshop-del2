@@ -19,7 +19,7 @@ npm install
 npm run check                      # typesjekk
 node scripts/smoketest.ts internt  # kall verktøyene uten modell
 npm run eval -- --spor internt     # evalen i klientene som er installert (bruker ekte modeller)
-npm run raa                        # rå JSON-RPC mot serveren, uten klient
+npm run raw                        # rå JSON-RPC mot serveren, uten klient
 npm run inspect                    # MCP Inspector i nettleseren
 npm run plugin                     # bygg plugin/ (server + skill)
 ```
