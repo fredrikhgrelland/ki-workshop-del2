@@ -1,6 +1,6 @@
 # CONTEXT
 
-> Fylles ut i steg 1 (Grill). Kjør grilleskillen: «Bruk grill-skillen på idéen vår: …»
+> Fylles ut i steg 1 (Grill) med [grill-skillen](.agents/skills/grill/SKILL.md): «Bruk grill-skillen på idéen vår: …»
 > Her står domeneordene deres. Agentene leser fila, så ord som står her blir brukt riktig i koden.
 
 ## Spor

@@ -33,7 +33,7 @@ Bytt spor i `.mcp.json`, `.codex/config.toml` og `plugin/.mcp.json`.
 
 ### 1. Grill (11:25–12:00)
 I Claude Code eller Codex: *«Bruk grill-skillen. Vi er på internt spor og vil …»*
-Skillen stiller ett spørsmål om gangen og skriver svarene inn i `CONTEXT.md`. Dere er ferdige når verktøyflaten står i tabellen.
+Skillen ligger i [`.agents/skills/grill/SKILL.md`](.agents/skills/grill/SKILL.md) og lastes automatisk når dere åpner repoet. Den stiller ett spørsmål om gangen og skriver svarene inn i `CONTEXT.md`. Dere er ferdige når verktøyflaten står i tabellen.
 
 ### 2. Eval først (12:45–13:15)
 Skriv 3–5 oppgaver i `evals/oppgaver.json`. Ta med minst én som tester en grense (se `internt-policygrense`).
@@ -68,7 +68,7 @@ src/core/          kjerne: registrering, revisjonslogg, kundekontekst
 src/transports/    stdio.ts (dagen) · http.ts (strekkmål)
 src/tracks/        internt/ · eksternt/
 evals/             oppgaver.json · run.ts
-.agents/skills/    grill · bruk-workshop-server   (.claude/skills peker hit)
+.agents/skills/    grill · bruk-workshop-server   (Codex leser herfra, .claude/skills peker hit)
 plugin/            pakken dere leverer
 ```
 
